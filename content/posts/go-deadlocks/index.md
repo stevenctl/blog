@@ -6,8 +6,10 @@ tags: ["go"]
 ---
 
 **UPDATE:** I made this into a small Go module: [https://github.com/stevenctl/deadlog](https://github.com/stevenctl/deadlog).
-It is a drop in replacement for `sync.Mutex` and `sync.RWMutex`, with the option to call the returned `unlock` closure
-if you want to track unreleased locks. Don't run with this in production, it's only for debugging deadlocks.
+It is a drop in replacement for `sync.Mutex` and `sync.RWMutex`: swap the type and plain `Lock`/`Unlock` calls
+log correlated `START`/`ACQUIRED`/`RELEASED` events, so unreleased locks show up without touching any callsites.
+`LockFunc`/`RLockFunc` are there if you want to name individual callsites. Don't run with this in production, it's only
+for debugging deadlocks.
 
 
 Multiple times, I've had to debug deadlocks in some Go code. Even though Go's
