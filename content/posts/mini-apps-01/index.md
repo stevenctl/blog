@@ -1,5 +1,5 @@
 ---
-title: "building random small things"
+title: "small localfirst stuff"
 date: 2026-05-31
 type: tech
 tags: ["random"]
@@ -7,37 +7,19 @@ tags: ["random"]
 
 # building random small things
 
+In building [Bookchoy](https://bookchoy.app), I really didn't want or feel the
+need for every interaction to involve a network round trip. Everything goes to
+local fileystem or a local SQLLite and get synced asynchrnously to a remote
+Postgres or object storage.
+
 At this point we all know that AI lets us build whatever we want when we want it.
 It's especially nice when I have small things I want for myseelf and I wouldn't have
 otherwise spent the time bootstrapping and polishing them to the point that they're
 daily-drivable.
 
-The reason I frequently feel the need for such tiny apps is that most things available
-at the top of whatever SEO optimized search are pretty bloated. For example, a fitness/macro tracker:
-
-* [MacroFactor](https://macrofactorapp.com/macrofactor/)
-  - 250MB! AI recognition of pictures of entire meals. Calculators I don't
-    want.
-- [MyFitnessPal](https://www.myfitnesspal.com/)
-  - Even bigger at 280MB! Ads, subscriptions, social features I don't want.
-- [Stupid Simple Macro Tracker](https://www.mystupidsimpleapp.com/stupid-simple-macros)
-  - 130MB is better. I like that the premium version is a one time purchase. The UI is pretty crowded
-    compared to what I need, but this actually seems decent.
-
-Not that these apps are necessarily bad, they aren't what I want. I jsut want a glorified
-notebook that would automatically sum some things up, and MAYBE automatically import data from a barcode
-or OCR the Nutrition Facts. This is something any AI coding agent could whip up in the background while I
-focus on something else.
-
-# local first
-
-I really like local-first software. It is insanely responsive, it works in airplane mode
-and has better privacy. This is how I built [Bookchoy](https://bookchoy.app) and this is how I would build ~any
-mini app. sqlite runs everywheere and is fast.
-
 # what I made
 
-* File based TODO/kanban board
+* File based TODO/kanban board, each item is a MD file with frontmatter and each column is a directory.
 * RSS reader with a localstorage based store for tracking what I read or bookmarked.
 * Neovim plugin for doing Chinese-English dictionary lookups using LSP hover
 
